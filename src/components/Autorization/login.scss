@@ -1,0 +1,57 @@
+.login {
+    max-width: 700px;
+    width: 100%;
+    height: 400px;
+    background: #323232;
+    border-radius: 10px;
+    margin: 100px auto 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 40px;
+
+    label {
+        color: #fff;
+        font-size: 24px;
+        margin-bottom: 15px;
+    }
+
+    &__nickname,
+    &__tel {
+        border-bottom: 1px #616161 solid;
+        margin-bottom: 20px;
+        color: #fff;
+        font-size: 24px;
+        transition: 400ms;
+
+        &:focus {
+            border-bottom: 1px #cfcfcf solid;
+        }
+    }
+
+    &__done {
+        background: #fff;
+        border-radius: 10px;
+        padding: 15px 0;
+        cursor: pointer;
+        font-size: 18px;
+        margin-top: 20px;
+        transition: 400ms;
+
+        &:hover {
+            background: #e4e2e2;
+        }
+    }
+
+    &__code {
+        border-bottom: 1px #616161 solid;
+        margin-bottom: 20px;
+        color: #fff;
+        font-size: 24px;
+        transition: 400ms;
+
+        &:focus {
+            border-bottom: 1px #cfcfcf solid;
+        }
+    }
+}
