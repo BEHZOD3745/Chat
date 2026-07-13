@@ -1,28 +1,45 @@
-import { useState } from "react"
-import FirstUser from "./components/FirstUser"
-import Seconduser from "./components/SecondUser"
+import { useEffect, useState } from "react"
+import { onAuthStateChanged } from "firebase/auth"
+import { auth } from "./components/firebase/firebase"
+import LogIn from "./components/Autorization/LogIn"
+import Chat from "./components/Chat/Chat"
 
 
 
 
 const App = () => {
 
-  const [usersMessages, setusersMessages] = useState([])
+  const [user, setUser] = useState(null)
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, (currentuser) => {
+      setUser(currentuser)
+      setLoading(false)
+    })
+
+    return () => unsubscribe()
+  }, []);
+
+  
 
 
-  const addUserMessage = (um) => {
-    setusersMessages([...usersMessages, um])
-    console.log(usersMessages);
-    
-  }
 
-
+if (loading) {
+  return <h1>loading...</h1>
+}
 
   return (
-    <div className="users">
-      <FirstUser addUserMessage={addUserMessage} userMessage = {usersMessages}/>
-      <Seconduser addUserMessage={addUserMessage} userMessage = {usersMessages}/>
-    </div>
+    <>
+    {user ? (
+      <Chat/>
+    ) : (
+      <LogIn />
+    )}
+    
+    
+
+    </>
   )
 }
 

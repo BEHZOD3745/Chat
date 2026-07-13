@@ -1,6 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './main.scss'
+import './components/Autorization/login.scss'
 import App from './App.jsx'
 
 createRoot(document.getElementById('root')).render(
